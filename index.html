@@ -72,5 +72,7 @@ $("start").innerHTML=START.map(([t,s,u,k=""])=>`<a class="go ${k}" href="${u}"><
 const open=DATES.filter(d=>new Date(d[4])>new Date());
 $("dates").innerHTML=open.map(([w,t,s,u])=>`<a class="go date" href="${u}"><time>${w}</time><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join("");
 if(!open.length)$("due").remove();
+/* When the page sits inside a Google Site, open links in a new tab. */
+if(self!==top)document.head.insertAdjacentHTML("beforeend",'<base target="_blank">');
 $("more").innerHTML=MORE.map(([t,u])=>`<li><a href="${u}">${t}${arrow}</a></li>`).join("");
 }</script></body></html>
