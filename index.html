@@ -43,14 +43,14 @@ footer{font-size:14px;color:var(--grey)}footer a{color:var(--grey);display:inlin
 <div id="body">
 <section><h2>Start here</h2><div id="start"></div></section>
 <section id="due"><h2>Contests closing soon</h2><div id="dates"></div></section>
-<section><h2>Already have an idea?</h2><ul class="stand" id="more"></ul></section>
+<section><h2>More ways to get help</h2><ul class="stand" id="more"></ul></section>
 <footer><a href="https://www.umass.edu/innovation/about">About IE&C</a><a href="https://www.instagram.com/umassinnovation/">Instagram</a><a href="https://www.umass.edu/accessibility">Accessibility</a><a href="https://www.umass.edu/gateway/site-policies">Site policies</a><br>300 Massachusetts Ave, Amherst, MA 01003</footer>
 </div></main>
 <script>{
 /* TO UPDATE THE PAGE, change the words and links in these three lists. */
 const START=[
  ["Get credit for building","INNOVATE Certificate, 17 credits","https://www.umass.edu/innovation/academics/innovate-certificate"],
- ["Sign up for the certificate","UNIV 120 is the first class","https://docs.google.com/forms/d/e/1FAIpQLSdAu_BDn7U0mCBTgWaCVfPh5w9EAZ58DQoGxcVzoSDSq0scxA/viewform"],
+ ["Sign up for the certificate","Fill out the form to join","https://docs.google.com/forms/d/e/1FAIpQLSdAu_BDn7U0mCBTgWaCVfPh5w9EAZ58DQoGxcVzoSDSq0scxA/viewform"],
  ["Use the Makerspace","3D printing, sewing, soldering","https://www.umass.edu/makerspace/"],
  ["Message our team","Ask a question or offer to help","https://docs.google.com/forms/d/e/1FAIpQLSe0D9tOn1YOISHR_O8pY9yWSNPzqPS6GCJLYGUrN5C5ti-FfQ/viewform"]];
 const MORE=[
@@ -62,7 +62,7 @@ const MORE=[
 /* The last item is the exact closing time. A contest disappears by itself after it closes. */
 const DATES=[
  ["Jan 15 2027","TCU Values and Ventures","$75,000 in prizes for undergrads. Due 1 PM Eastern.","https://neeley.tcu.edu/centers-institutes/institute-for-entrepreneurship-innovation/values-ventures/index.php","2027-01-15T12:00:00-06:00"],
- ["Jan 31 2027","e-Fest","$250,000 in prizes. Undergrad teams of 2 to 5 with an advisor.","https://efest.biz/submit","2027-01-31T23:59:00-08:00"]];
+ ["Jan 31 2027","e-Fest","$250,000 in prizes. Undergrad teams of 2 to 5 with an advisor. Due 11:59 PM Pacific.","https://efest.biz/submit","2027-01-31T23:59:00-08:00"]];
 const arrow='<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0h9l11 12L9 24H0l11-12z"/></svg>';
 const $=i=>document.getElementById(i);
 $("start").innerHTML=START.map(([t,s,u])=>`<a class="go" href="${u}"><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join("");
