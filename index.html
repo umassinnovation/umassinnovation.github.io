@@ -63,9 +63,9 @@ const MORE=[
  ["See UMass research grants and startup fund","https://www.umass.edu/innovation/launch-venture/startup-funding"]];
 /* The last item is the exact closing time. Each one disappears by itself after that. */
 const DATES=[
- ["Jan 15 2027","TCU Values and Ventures","$75,000 in prizes for undergrads. Due 1 PM Eastern.","https://neeley.tcu.edu/centers-institutes/institute-for-entrepreneurship-innovation/values-ventures/index.php","2027-01-15T12:00:00-06:00"],
- ["Jan 31 2027","e-Fest","$250,000 in prizes. Undergrad teams of 2 to 5 with an advisor. Due 11:59 PM Pacific.","https://efest.biz/submit","2027-01-31T23:59:00-08:00"],
- ["Feb 27 2027","Hack(H)er413","Weekend hackathon at UMass. Centers women and nonbinary students, open to all.","https://www.hackher413.com/apply","2027-02-27T09:00:00-05:00"]];
+ ["Due Jan 15","TCU Values and Ventures","$75,000 in prizes for undergrads. Closes 1 PM Eastern.","https://neeley.tcu.edu/centers-institutes/institute-for-entrepreneurship-innovation/values-ventures/index.php","2027-01-15T12:00:00-06:00"],
+ ["Due Jan 31","e-Fest","$250,000 in prizes. Undergrad teams of 2 to 5 with an advisor. Closes 11:59 PM Pacific.","https://efest.biz/submit","2027-01-31T23:59:00-08:00"],
+ ["Event Feb 27","Hack(H)er413","Weekend hackathon at UMass. Centers women and nonbinary students, open to all.","https://www.hackher413.com/apply","2027-02-27T09:00:00-05:00"]];
 const arrow='<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0h9l11 12L9 24H0l11-12z"/></svg>';
 const $=i=>document.getElementById(i);
 $("start").innerHTML=START.map(([t,s,u,k=""])=>`<a class="go ${k}" href="${u}"><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join("");
