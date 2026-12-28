@@ -39,12 +39,14 @@ header p{margin:14px 0 0;font-weight:600}
 .stand{list-style:none;margin:0;padding:0}.stand li{padding:12px 0;border-top:1px solid #3a3535}.stand li:last-child{border-bottom:1px solid #3a3535}
 @media(min-width:860px){#body{padding:44px 48px 32px;max-width:820px}}
 #more li{padding:0}#more a{display:flex;align-items:center;justify-content:space-between;min-height:54px;text-decoration:none;font-weight:600}#more a:hover{text-decoration:underline}#more svg{width:12px;height:15px;flex:none;fill:#fff;margin-right:22px}
-#more{margin:20px 0 24px}
+#body h2{font-size:22px;margin:24px 0 10px}#more{margin:0 0 24px}
 footer{font-size:14px;color:var(--grey)}footer a{color:var(--grey);display:inline-block;padding:12px 14px 12px 0}
 </style>
 <div id="body">
 <div id="top"></div>
+<h2 id="soon">Coming up</h2>
 <div id="dates"></div>
+<h2>More help</h2>
 <ul class="stand" id="more"></ul>
 <footer><a href="https://www.umass.edu/innovation/about">About IE&C</a><a href="https://www.instagram.com/umassinnovation/">Instagram</a><a href="https://www.umass.edu/accessibility">Accessibility</a><a href="https://www.umass.edu/gateway/site-policies">Site policies</a><br>300 Massachusetts Ave, Amherst, MA 01003</footer>
 </div></main>
@@ -75,6 +77,7 @@ const big=L=>L.filter(x=>live(x[4])).map(([t,s,u,k=""])=>`<a class="go ${k}" hre
 put("top",big(TOP));
 const open=DATES.filter(d=>live(d[4]));
 put("dates",open.map(([w,t,s,u])=>`<a class="go date" href="${u}"><time>${w}</time><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join(""));
+if(!open.length)$("soon").remove();
 /* When the page sits inside a Google Site, open links in a new tab. */
 if(self!==top)document.head.insertAdjacentHTML("beforeend",'<base target="_blank">');
 $("more").innerHTML=MORE.map(([t,u])=>`<li><a href="${u}">${t}${arrow}</a></li>`).join("");
