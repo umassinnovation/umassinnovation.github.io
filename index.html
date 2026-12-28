@@ -31,7 +31,7 @@ header p{margin:14px 0 0;font-weight:600}
 </header>
 <style>
 #body{padding:6px 20px 28px}section{margin-bottom:34px}
-.go{display:flex;align-items:center;gap:14px;min-height:76px;padding:14px 18px;margin-bottom:12px;border-radius:16px;background:var(--maroon);text-decoration:none;transition:background .15s}
+.go{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 18px;margin-bottom:10px;border-radius:16px;background:var(--maroon);text-decoration:none;transition:background .15s}
 .go:hover{background:#a00533}.go div{flex:1}.go b{display:block;font-size:23px}.go small{font-size:15px;line-height:1.35;color:#fff}
 .go svg{width:20px;height:24px;flex:none;fill:#fff}
 .light{background:#fff}.light:hover{background:#ece7e7}.light b,.light small{color:var(--maroon)}.light svg{fill:var(--maroon)}
@@ -39,33 +39,27 @@ header p{margin:14px 0 0;font-weight:600}
 .stand{list-style:none;margin:0;padding:0}.stand li{padding:12px 0;border-top:1px solid #3a3535}.stand li:last-child{border-bottom:1px solid #3a3535}
 @media(min-width:860px){#body{padding:44px 48px 32px;max-width:820px}}
 #more li{padding:0}#more a{display:flex;align-items:center;justify-content:space-between;min-height:54px;text-decoration:none;font-weight:600}#more a:hover{text-decoration:underline}#more svg{width:12px;height:15px;flex:none;fill:#fff;margin-right:22px}
-#jump{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#newsletter{margin-bottom:26px}#jump button{flex:1 0 auto;min-height:44px;padding:0 14px;border:1px solid #6b6464;border-radius:22px;background:none;color:#fff;font:600 15px Archivo,Arial,sans-serif;cursor:pointer}#jump button:hover{background:#2b2828}#jump button:focus-visible{outline:3px solid #fff;outline-offset:3px}section{scroll-margin-top:16px}
+#more{margin:20px 0 24px}
 footer{font-size:14px;color:var(--grey)}footer a{color:var(--grey);display:inline-block;padding:12px 14px 12px 0}
 </style>
 <div id="body">
-<nav id="jump" aria-label="Jump to a section"></nav>
-<section id="newsletter"><div></div></section>
-<section id="classes"><h2>Classes</h2><div></div></section>
-<section id="tools"><h2>Tools</h2><div></div></section>
-<section id="contests"><h2>2027 contests and events</h2><div></div></section>
-<section id="help"><h2>Help</h2><div></div><ul class="stand" id="more"></ul></section>
+<div id="top"></div>
+<div id="dates"></div>
+<ul class="stand" id="more"></ul>
 <footer><a href="https://www.umass.edu/innovation/about">About IE&C</a><a href="https://www.instagram.com/umassinnovation/">Instagram</a><a href="https://www.umass.edu/accessibility">Accessibility</a><a href="https://www.umass.edu/gateway/site-policies">Site policies</a><br>300 Massachusetts Ave, Amherst, MA 01003</footer>
 </div></main>
 <script>{
 /* TO UPDATE THE PAGE, change the words and links in these lists.
    A closing time at the end of a line makes it disappear by itself after that time. */
-const CLASSES=[
+const TOP=[
+ ["Get our newsletter","One email a month with contests and events you can still enter","https://docs.google.com/forms/d/e/1FAIpQLSe5DzI2z5HQ4KnBL7Co2Vyp0H2bSMBXFO5sni2CDEkxadXNNw/viewform","light"],
  ["Get credit for building","INNOVATE Certificate, 17 credits","https://www.umass.edu/innovation/academics/innovate-certificate"],
  ["Sign up for the certificate","Fill out the form to join","https://docs.google.com/forms/d/e/1FAIpQLSdAu_BDn7U0mCBTgWaCVfPh5w9EAZ58DQoGxcVzoSDSq0scxA/viewform"],
- ["Take the intro class","UNIV 120, 4 credits. Enroll by Feb 8.","https://www.umass.edu/it/spire","","2027-02-08T23:59:00-05:00"]];
-const TOOLS=[
+ ["Take the intro class","UNIV 120, 4 credits. Enroll by Feb 8.","https://www.umass.edu/it/spire","","2027-02-08T23:59:00-05:00"],
  ["Use the Makerspace","3D printing, sewing, soldering","https://www.umass.edu/makerspace/"],
- ["See all 15+ makerspaces","Find one for your project","https://www.umass.edu/innovation/makerspaces"]];
-const HELP=[
  ["Message our team","Ask, partner on an event or mentor","https://docs.google.com/forms/d/e/1FAIpQLSe0D9tOn1YOISHR_O8pY9yWSNPzqPS6GCJLYGUrN5C5ti-FfQ/viewform"]];
-const NEWS=[
- ["Get our newsletter","One email a month with contests and events you can still enter","https://docs.google.com/forms/d/e/1FAIpQLSe5DzI2z5HQ4KnBL7Co2Vyp0H2bSMBXFO5sni2CDEkxadXNNw/viewform","light"]];
 const MORE=[
+ ["See all 15+ makerspaces","https://www.umass.edu/innovation/makerspaces"],
  ["Find a club or hackathon","https://www.umass.edu/innovation/get-started/student-organizations-events"],
  ["Get free advice on sales and business","https://www.msbdc.org/rfa"],
  ["Ask a librarian about patents","https://guides.library.umass.edu/ptrc"],
@@ -73,16 +67,14 @@ const MORE=[
 const DATES=[
  ["Due Jan 15","TCU Values and Ventures","Startup contest, $75,000 in prizes for undergrads. Closes 1 PM Eastern.","https://neeley.tcu.edu/centers-institutes/institute-for-entrepreneurship-innovation/values-ventures/index.php","2027-01-15T12:00:00-06:00"],
  ["Due Jan 31","e-Fest","Startup contest, $250,000 in prizes. Undergrad teams of 2 to 5 with an advisor. Closes 11:59 PM Pacific.","https://efest.biz/submit","2027-01-31T23:59:00-08:00"],
- ["Event Feb 27","Hack(H)er413","Weekend hackathon at UMass. Centers women and nonbinary students, open to all.","https://www.hackher413.com/apply","2027-02-27T09:00:00-05:00"]];
+ ["Event Feb 27","Hack(H)er413","UMass hackathon. Centers women and nonbinary students, open to all.","https://www.hackher413.com/apply","2027-02-27T09:00:00-05:00"]];
 const arrow='<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0h9l11 12L9 24H0l11-12z"/></svg>';
 const $=i=>document.getElementById(i);
-const live=d=>!d||new Date(d)>new Date(), put=(id,h)=>$(id).querySelector("div").innerHTML=h;
+const live=d=>!d||new Date(d)>new Date(), put=(id,h)=>$(id).innerHTML=h;
 const big=L=>L.filter(x=>live(x[4])).map(([t,s,u,k=""])=>`<a class="go ${k}" href="${u}"><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join("");
-put("classes",big(CLASSES));put("tools",big(TOOLS));put("help",big(HELP));put("newsletter",big(NEWS));
+put("top",big(TOP));
 const open=DATES.filter(d=>live(d[4]));
-put("contests",open.map(([w,t,s,u])=>`<a class="go date" href="${u}"><time>${w}</time><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join(""));
-if(!open.length)$("contests").remove();
-[["Classes","classes"],["Tools","tools"],["Contests","contests"],["Help","help"]].forEach(([n,id])=>{const s=$(id);if(!s)return;const b=document.createElement("button");b.textContent=n;b.onclick=()=>s.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"});$("jump").append(b)});
+put("dates",open.map(([w,t,s,u])=>`<a class="go date" href="${u}"><time>${w}</time><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join(""));
 /* When the page sits inside a Google Site, open links in a new tab. */
 if(self!==top)document.head.insertAdjacentHTML("beforeend",'<base target="_blank">');
 $("more").innerHTML=MORE.map(([t,u])=>`<li><a href="${u}">${t}${arrow}</a></li>`).join("");
