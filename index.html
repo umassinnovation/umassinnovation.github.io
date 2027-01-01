@@ -17,7 +17,7 @@ a{color:#fff}a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 </style></head><body>
 <style>
 main{display:grid;grid-template-columns:minmax(0,1fr)}
-header{position:relative;min-height:478px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 22px;background:linear-gradient(#0f0f0f00 25%,#0f0f0fd9 66%,#0f0f0f 81%),var(--ph) 54% 0/auto 400px no-repeat #0f0f0f}
+header{position:relative;min-height:392px;display:flex;flex-direction:column;justify-content:flex-end;padding:20px 20px 22px;background:linear-gradient(#0f0f0f00 25%,#0f0f0fd9 66%,#0f0f0f 81%),var(--ph) 54% -52px/auto 390px no-repeat #0f0f0f}
 header img{width:176px;height:auto;display:block;margin-bottom:14px}
 h1{font-size:clamp(44px,12.5vw,64px)}h1 span{display:table;background:var(--maroon);border-radius:12px;padding:2px 14px 6px;margin:6px 0 0 -6px}
 header p{margin:14px 0 0;font-weight:600}
@@ -30,24 +30,44 @@ header p{margin:14px 0 0;font-weight:600}
 <p style="font-weight:400;margin-top:6px">We help students build and launch ideas. Open to every major. <a href="https://www.umass.edu/innovation/about">About us on umass.edu</a></p>
 </header>
 <style>
-#body{padding:6px 20px 28px}section{margin-bottom:34px}
-.go{display:flex;align-items:center;gap:14px;min-height:66px;padding:10px 18px;margin-bottom:10px;border-radius:16px;background:var(--maroon);text-decoration:none;transition:background .15s}
-.go:hover{background:#a00533}.go div{flex:1}.go b{display:block;font-size:23px}.go small{font-size:15px;line-height:1.35;color:#fff}
-.go svg{width:20px;height:24px;flex:none;fill:#fff}
-.light{background:#fff}.light:hover{background:#ece7e7}.light b,.light small{color:var(--maroon)}.light svg{fill:var(--maroon)}
-.date{background:#1d1b1b}.date:hover{background:#2b2828}.date time{font:400 21px/1.1 Anton,Impact,sans-serif;width:62px;flex:none}.date small{color:var(--grey)}
-.stand{list-style:none;margin:0;padding:0}.stand li{padding:12px 0;border-top:1px solid #3a3535}.stand li:last-child{border-bottom:1px solid #3a3535}
-@media(min-width:860px){#body{padding:44px 48px 32px;max-width:820px}}
-#more li{padding:0}#more a{display:flex;align-items:center;justify-content:space-between;min-height:54px;text-decoration:none;font-weight:600}#more a:hover{text-decoration:underline}#more svg{width:12px;height:15px;flex:none;fill:#fff;margin-right:22px}
-#body h2{font-size:22px;margin:24px 0 10px}#more{margin:0 0 24px}
-footer{font-size:14px;color:var(--grey)}footer a{color:var(--grey);display:inline-block;padding:12px 14px 12px 0}
+/* Spacing: 12px between cards, 36px between sections, 14px under a heading */
+#body{padding:12px 20px 36px}
+#body h2{font-size:24px;margin:36px 0 14px}
+.list{display:grid;gap:12px}
+.go{display:flex;align-items:center;gap:16px;min-height:76px;padding:14px 18px;border-radius:16px;background:var(--maroon);text-decoration:none;transition:background .15s}
+.go:hover{background:#a00533}.go div{flex:1}.go b{display:block;font-size:22px;line-height:1.15}.go small{display:block;margin-top:4px;font-size:15px;line-height:1.35;color:#fff}
+.go svg{width:16px;height:20px;flex:none;fill:#fff}
+.date{background:#1d1b1b}.date:hover{background:#2b2828}.date time{font:400 20px/1.15 Anton,Impact,sans-serif;width:58px;flex:none}.date small{color:var(--grey)}
+.stand{list-style:none;margin:0;padding:0}.stand li{border-top:1px solid #3a3535}.stand li:last-child{border-bottom:1px solid #3a3535}
+#more a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 0;text-decoration:none;font-weight:600;line-height:1.35}#more a:hover{text-decoration:underline}#more svg{width:12px;height:15px;flex:none;fill:#fff}
+/* Newsletter sign-up */
+#news{background:#fff;color:#1d1b1b;border-radius:16px;padding:20px 18px 18px;scroll-margin-top:16px}
+#news h2{margin:0;font-size:30px;line-height:1.12;color:var(--maroon)}#news p{margin:10px 0 0;font-size:16px;line-height:1.4}
+#news form{display:grid;gap:12px;margin-top:16px}#news label{display:grid;gap:5px;font-size:15px;font-weight:600;line-height:1.3}
+#news input,#news select{width:100%;height:50px;padding:0 14px;border:1.5px solid #8b8484;border-radius:10px;background:#fff;color:#1d1b1b;font:400 17px Archivo,Arial,sans-serif;color-scheme:light}
+#news input:focus-visible,#news select:focus-visible,#news button:focus-visible{outline:3px solid #eb012c;outline-offset:2px}
+#news button{height:54px;border:0;border-radius:10px;background:var(--maroon);color:#fff;font:400 21px Anton,Impact,sans-serif;cursor:pointer}#news button:hover{background:#a00533}#news button:disabled{opacity:.6;cursor:default}
+#news .fine{font-size:14px;color:#5b5555;margin-top:12px}#news .fine a{color:var(--maroon)}
+.again{display:block;width:100%;margin-top:12px;min-height:56px;border:2px solid #fff;border-radius:16px;background:none;color:#fff;font:400 20px Anton,Impact,sans-serif;cursor:pointer}.again:hover{background:#fff;color:var(--maroon)}
+@media(min-width:860px){#body{padding:44px 48px 36px;max-width:820px}#news{padding:28px 26px 24px}#news form{grid-template-columns:1fr 1fr}#news button{grid-column:1/-1}#news .wide{grid-column:1/-1}}
+footer{margin-top:36px;font-size:14px;color:var(--grey)}footer a{color:var(--grey);display:inline-block;padding:10px 16px 10px 0}
 </style>
 <div id="body">
-<div id="news"></div>
+<section id="news">
+<h2>Get contests, events and workshops by email</h2>
+<p>The newsletter goes beyond this page, with more contests, UMass events, places to 3D print and students looking for teammates.</p>
+<form id="join">
+<label>First name<input name="entry.2038732052" autocomplete="given-name" maxlength="80" required></label>
+<label>Email<input name="emailAddress" type="email" autocomplete="email" inputmode="email" maxlength="200" required></label>
+<button>Sign me up</button>
+</form>
+<p class="fine">Open to every major. Unsubscribe anytime.</p>
+</section>
 <h2 id="soon">Spotlight opportunities</h2>
-<div id="dates"></div>
+<div class="list" id="dates"></div>
+<button class="again" id="again" type="button">Get more like these by email</button>
 <h2>Start building</h2>
-<div id="top"></div>
+<div class="list" id="top"></div>
 <h2>More help</h2>
 <ul class="stand" id="more"></ul>
 <footer><a href="https://www.umass.edu/innovation/about">About IE&C</a><a href="https://www.instagram.com/umassinnovation/">Instagram</a><a href="https://www.umass.edu/accessibility">Accessibility</a><a href="https://www.umass.edu/gateway/site-policies">Site policies</a><br>300 Massachusetts Ave, Amherst, MA 01003</footer>
@@ -55,8 +75,6 @@ footer{font-size:14px;color:var(--grey)}footer a{color:var(--grey);display:inlin
 <script>{
 /* TO UPDATE THE PAGE, change the words and links in these lists.
    A closing time at the end of a line makes it disappear by itself after that time. */
-const NEWS=[
- ["Get our newsletter","Get notified about contests, events and funding. Open to every major.","https://docs.google.com/forms/d/e/1FAIpQLSe5DzI2z5HQ4KnBL7Co2Vyp0H2bSMBXFO5sni2CDEkxadXNNw/viewform","light"]];
 const TOP=[
  ["Get credit for building","INNOVATE Certificate, 17 credits","https://www.umass.edu/innovation/academics/innovate-certificate"],
  ["Sign up for the certificate","Fill out the form to join","https://docs.google.com/forms/d/e/1FAIpQLSdAu_BDn7U0mCBTgWaCVfPh5w9EAZ58DQoGxcVzoSDSq0scxA/viewform"],
@@ -78,11 +96,25 @@ const arrow='<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0h9l11 12L9
 const $=i=>document.getElementById(i);
 const live=d=>!d||new Date(d)>new Date(), put=(id,h)=>$(id).innerHTML=h;
 const big=L=>L.filter(x=>live(x[4])).map(([t,s,u,k=""])=>`<a class="go ${k}" href="${u}"><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join("");
-put("news",big(NEWS));
 put("top",big(TOP));
 const open=DATES.filter(d=>live(d[4]));
 put("dates",open.map(([w,t,s,u])=>`<a class="go date" href="${u}"><time>${w}</time><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join(""));
-if(!open.length)$("soon").remove();
+if(!open.length){$("soon").remove();$("again").remove()}
+/* Newsletter sign-up: answers go to the same Google Form as before. */
+const FORM="https://docs.google.com/forms/d/e/1FAIpQLSe5DzI2z5HQ4KnBL7Co2Vyp0H2bSMBXFO5sni2CDEkxadXNNw/";
+if($("again"))$("again").onclick=()=>{$("news").scrollIntoView({block:"start"});const f=$("join");if(f)f.elements[0].focus({preventScroll:true})};
+$("join").onsubmit=async e=>{
+ e.preventDefault();
+ const f=e.target,b=f.querySelector("button"),d=new URLSearchParams(new FormData(f));
+ b.disabled=true;b.textContent="Signing you up";
+ try{
+  await fetch(FORM+"formResponse",{method:"POST",mode:"no-cors",body:d});
+  $("news").innerHTML='<h2 tabindex="-1">You\'re on the list</h2><p>The first issue hasn\'t gone out yet. Until then, follow <a href="https://www.instagram.com/umassinnovation/" style="color:var(--maroon)">@umassinnovation</a> on Instagram.</p>';
+  $("news").querySelector("h2").focus();if($("again"))$("again").remove();
+ }catch(x){
+  b.disabled=false;b.textContent="Sign me up";
+  f.insertAdjacentHTML("afterend",`<p role="alert">That didn't go through. <a href="${FORM}viewform" style="color:var(--maroon)">Use this form instead</a>.</p>`);
+ }};
 /* When the page sits inside a Google Site, open links in a new tab. */
 if(self!==top)document.head.insertAdjacentHTML("beforeend",'<base target="_blank">');
 $("more").innerHTML=MORE.map(([t,u])=>`<li><a href="${u}">${t}${arrow}</a></li>`).join("");
