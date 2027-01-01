@@ -43,9 +43,11 @@ header p{margin:14px 0 0;font-weight:600}
 footer{font-size:14px;color:var(--grey)}footer a{color:var(--grey);display:inline-block;padding:12px 14px 12px 0}
 </style>
 <div id="body">
-<div id="top"></div>
-<h2 id="soon">Coming up</h2>
+<div id="news"></div>
+<h2 id="soon">Spotlight opportunities</h2>
 <div id="dates"></div>
+<h2>Start building</h2>
+<div id="top"></div>
 <h2>More help</h2>
 <ul class="stand" id="more"></ul>
 <footer><a href="https://www.umass.edu/innovation/about">About IE&C</a><a href="https://www.instagram.com/umassinnovation/">Instagram</a><a href="https://www.umass.edu/accessibility">Accessibility</a><a href="https://www.umass.edu/gateway/site-policies">Site policies</a><br>300 Massachusetts Ave, Amherst, MA 01003</footer>
@@ -53,8 +55,9 @@ footer{font-size:14px;color:var(--grey)}footer a{color:var(--grey);display:inlin
 <script>{
 /* TO UPDATE THE PAGE, change the words and links in these lists.
    A closing time at the end of a line makes it disappear by itself after that time. */
+const NEWS=[
+ ["Get our newsletter","Get notified about contests, events and funding. Open to every major.","https://docs.google.com/forms/d/e/1FAIpQLSe5DzI2z5HQ4KnBL7Co2Vyp0H2bSMBXFO5sni2CDEkxadXNNw/viewform","light"]];
 const TOP=[
- ["Get our newsletter","One email a month with contests and events you can still enter","https://docs.google.com/forms/d/e/1FAIpQLSe5DzI2z5HQ4KnBL7Co2Vyp0H2bSMBXFO5sni2CDEkxadXNNw/viewform","light"],
  ["Get credit for building","INNOVATE Certificate, 17 credits","https://www.umass.edu/innovation/academics/innovate-certificate"],
  ["Sign up for the certificate","Fill out the form to join","https://docs.google.com/forms/d/e/1FAIpQLSdAu_BDn7U0mCBTgWaCVfPh5w9EAZ58DQoGxcVzoSDSq0scxA/viewform"],
  ["Take the intro class","UNIV 120, 4 credits. Enroll by Feb 8.","https://www.umass.edu/it/spire","","2027-02-08T23:59:00-05:00"],
@@ -67,6 +70,7 @@ const MORE=[
  ["Ask a librarian about patents","https://guides.library.umass.edu/ptrc"],
  ["See UMass research grants and startup fund","https://www.umass.edu/innovation/launch-venture/startup-funding"]];
 const DATES=[
+ ["Due Jan 4","MIT Climate & Energy Prize","Startup contest, $100,000+ in prizes. Teams of 2 or more, at least half students.","https://cep.mit.edu/apply","2027-01-04T23:59:00-05:00"],
  ["Due Jan 15","TCU Values and Ventures","Startup contest, $75,000 in prizes for undergrads. Closes 1 PM Eastern.","https://neeley.tcu.edu/centers-institutes/institute-for-entrepreneurship-innovation/values-ventures/index.php","2027-01-15T12:00:00-06:00"],
  ["Due Jan 31","e-Fest","Startup contest, $250,000 in prizes. Undergrad teams of 2 to 5 with an advisor. Closes 11:59 PM Pacific.","https://efest.biz/submit","2027-01-31T23:59:00-08:00"],
  ["Event Feb 27","Hack(H)er413","UMass hackathon. Centers women and nonbinary students, open to all.","https://www.hackher413.com/apply","2027-02-27T09:00:00-05:00"]];
@@ -74,6 +78,7 @@ const arrow='<svg viewBox="0 0 20 24" aria-hidden="true"><path d="M0 0h9l11 12L9
 const $=i=>document.getElementById(i);
 const live=d=>!d||new Date(d)>new Date(), put=(id,h)=>$(id).innerHTML=h;
 const big=L=>L.filter(x=>live(x[4])).map(([t,s,u,k=""])=>`<a class="go ${k}" href="${u}"><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join("");
+put("news",big(NEWS));
 put("top",big(TOP));
 const open=DATES.filter(d=>live(d[4]));
 put("dates",open.map(([w,t,s,u])=>`<a class="go date" href="${u}"><time>${w}</time><div><b>${t}</b><small>${s}</small></div>${arrow}</a>`).join(""));
